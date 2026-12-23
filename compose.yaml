@@ -1,0 +1,28 @@
+services:
+  party:
+    build: .
+    restart: unless-stopped
+    environment:
+      # The QR code points here. A container can't work out its own address.
+      PUBLIC_URL: ${PUBLIC_URL:?Set PUBLIC_URL in .env}
+      PARTY_NAME: ${PARTY_NAME:-}
+      PARTY_LANG: ${PARTY_LANG:-en}
+      HOST_TOKEN: ${HOST_TOKEN:-}
+      GUESTS_FILE: ${GUESTS_FILE:-}
+    ports: ["${PORT:-3000}:3000"]
+    volumes:
+      - data:/data
+      # For a guest list: put it here and set GUESTS_FILE=/app/guests.json
+      # - ./guests.json:/app/guests.json:ro
+
+  # Only with `docker compose --profile tunnel up`. Point the tunnel at http://party:3000
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+
+volumes:
+  data:
