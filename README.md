@@ -4,6 +4,13 @@ The parts every party game needs, so the next one starts at the fun part: a lobb
 
 Guests scan a QR code on the TV and play in their browser. There is nothing to install and no accounts. The interface is in English or Danish.
 
+![The TV during a question. It shows who has guessed and how much time is left.](docs/tv.png)
+
+<p>
+  <img src="docs/phone.png" width="300" alt="A guest's phone after sending a guess">
+  <img src="docs/host.png" width="300" alt="The host remote, with the answer and the list of players">
+</p>
+
 ## Try it
 
 Needs Node 22.18 or newer.
